@@ -21,6 +21,21 @@ export default function App() {
     }
   }, []);
 
+  useEffect(() => {
+    // Prevent closing the tab if not accepted
+    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      if (!accepted) {
+        e.preventDefault();
+        // Custom message might not show in modern browsers, but it triggers the confirmation dialog
+        e.returnValue = "Sayang, jangan ditutup dong! Pilih duluuu 🥺"; 
+        return "Sayang, jangan ditutup dong! Pilih duluuu 🥺";
+      }
+    };
+
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    return () => window.removeEventListener('beforeunload', handleBeforeUnload);
+  }, [accepted]);
+
   const moveNoButton = () => {
     const minDistance = 80;
     const maxDistance = 200;
@@ -58,7 +73,7 @@ export default function App() {
             Yeayyy Asiiiik! 🎉
           </h1>
           <p className="text-xl md:text-2xl font-medium text-pink-700 max-w-md mt-4">
-            Gitu dong sayangku cintaku! 🥰 Siap-siap ya sayang, dandan yang cantik (eh tapi gausah dandan kelamaan, ntar abang makin salting liatnya). Abang langsung meluncur jemput kamu sekarang! 🏍️💨❤️
+            Gitu dong sayangku cintaku! 🥰 Siap-siap ya sayang, dandan yang cantik (eh tapi gausah dandan kelamaan, ntar abang makin salting liatnya). Abang langsung meluncur jemput sayang sekarang! 🏍️💨❤️
           </p>
         </motion.div>
         
